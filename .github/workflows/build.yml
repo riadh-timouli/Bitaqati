@@ -14,7 +14,8 @@ jobs:
           gradle-version: '8.10.2'
       - run: unzip -o bitaqati-android.zip
       - run: sed -i 's/com.gemalto.jp2:jp2-android:1.0.3/dev.keiji.jp2:jp2-android:1.0.5/' app/build.gradle.kts
-      - run: gradle assembleDebug
+      - run: |
+          gradle assembleDebug --stacktrace > log.txt 2>&1 || { grep -A2 "Caused by" log.txt; exit 1; }
       - uses: actions/upload-artifact@v4
         with:
           name: bitaqati-apk
