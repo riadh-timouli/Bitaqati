@@ -13,6 +13,7 @@ jobs:
         with:
           gradle-version: '8.10.2'
       - run: unzip -o bitaqati-android.zip
+      - run: sed -i 's/com.gemalto.jp2:jp2-android:1.0.3/dev.keiji.jp2:jp2-android:1.0.5/' app/build.gradle.kts
       - run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
